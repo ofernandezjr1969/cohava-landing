@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cohava — A Home Base for Aging at Home</title>
+  <meta name="description" content="Cohava helps Sandwich Generation families split costs fairly, track tasks, and unlock hidden benefits—without becoming a caregiving app." />
+
+  <!-- Tailwind (CDN for quick ship) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GA4: replace G-XXXXXXXXXX -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B0KSQ58541"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-B0KSQ58541'); // Replace with your GA4 ID
+  </script>
+
+  <!-- Optional: Cloudflare Turnstile (uncomment + add your sitekey)
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  -->
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    /* Simple focus ring for accessibility */
+    .focus-ring:focus { outline: 2px solid #111827; outline-offset: 2px; }
+    /* Hide honeypot from humans, visible to bots */
+    .hp { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+  <!-- Header -->
+  <header class="border-b border-gray-100">
+    <div class="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="h-9 w-9 rounded-xl bg-gray-900 text-white grid place-items-center font-semibold">C</div>
+        <span class="font-semibold tracking-tight">Cohava</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#how" class="hover:underline">How it helps</a>
+        <a href="#who" class="hover:underline">Who it’s for</a>
+        <a href="/privacy" class="hover:underline">Privacy</a>
+        <a href="/security" class="hover:underline">Security</a>
+      </nav>
+      <a href="#waitlist" class="text-sm font-medium underline md:no-underline md:bg-gray-900 md:text-white md:px-3 md:py-2 md:rounded-xl">Join the waitlist</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gray-50">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-semibold leading-tight">
+          Split costs fairly. Find hidden benefits. One shared home base.
+        </h1>
+        <p class="mt-4 text-lg text-gray-700">
+          Built for <span class="font-medium">Sandwich Generation</span> families to organize tasks, share expenses, and uncover benefits—without becoming a “care app.”
+        </p>
+
+        <!-- Waitlist form (visible in hero) -->
+        <form id="waitlist-form" action="/thanks" method="GET" class="mt-8" novalidate>
+          <!-- Email -->
+          <label for="email" class="sr-only">Email address</label>
+          <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <input id="email" name="email" type="email" required
+                   placeholder="you@example.com"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:ring-2 focus:ring-gray-900 focus:outline-none"
+                   autocomplete="email" />
+            <button type="submit"
+                    class="rounded-xl bg-gray-900 px-5 py-3 text-white font-medium hover:bg-black">
+              Join the waitlist — get the Starter Kit
+            </button>
+          </div>
+
+          <!-- Honeypot (blocks dumb bots) -->
+          <div class="hp" aria-hidden="true">
+            <label>Leave this field empty</label>
+            <input type="text" name="company" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- UTM capture -->
+          <input type="hidden" name="utm_source" id="utm_source" />
+          <input type="hidden" name="utm_medium" id="utm_medium" />
+          <input type="hidden" name="utm_campaign" id="utm_campaign" />
+          <input type="hidden" name="utm_term" id="utm_term" />
+          <input type="hidden" name="utm_content" id="utm_content" />
+
+          <!-- Optional Turnstile widget (uncomment and add sitekey)
+          <div class="mt-4"
+               class="cf-turnstile"
+               data-sitekey="YOUR_TURNSTILE_SITEKEY"
+               data-theme="light"></div>
+          -->
+
+          <p class="mt-3 text-sm text-gray-500">No spam. Opt out anytime.</p>
+        </form>
+
+        <!-- Softened claim with proof note -->
+        <p class="mt-6 text-sm text-gray-600">
+          Families often unlock <span class="font-medium">$200+/mo</span> in underused benefits.
+          <em>Based on case studies; results vary.</em>
+        </p>
+      </div>
+
+      <!-- Right-side Feature mini-cards -->
+      <div class="grid gap-4">
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <h3 class="font-semibold">Stop the Venmo chaos</h3>
+          <p class="mt-1 text-gray-600">See who paid what, when. Set fair-split presets with shared visibility.</p>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <h3 class="font-semibold">Surface the benefits you miss</h3>
+          <p class="mt-1 text-gray-600">Smart nudges for meals, rides, utilities, and more you may already qualify for.</p>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <h3 class="font-semibold">One view for the whole family</h3>
+          <p class="mt-1 text-gray-600">Tasks with owners and due dates, gentle reminders, and household peace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After -->
+  <section id="how" class="mx-auto max-w-6xl px-6 py-16">
+    <h2 class="text-2xl md:text-3xl font-semibold">Before & After</h2>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl border p-5">
+        <p class="text-gray-500 mb-1">Before</p>
+        <p class="font-medium">Group texts, missed bills, awkward money talks</p>
+        <p class="text-gray-500 mt-3">After</p>
+        <p>One hub with fair-split presets and shared visibility</p>
+      </div>
+      <div class="rounded-2xl border p-5">
+        <p class="text-gray-500 mb-1">Before</p>
+        <p class="font-medium">Benefits you didn’t know you had</p>
+        <p class="text-gray-500 mt-3">After</p>
+        <p>Smart nudges surface meals, rides, utilities you can use</p>
+      </div>
+      <div class="rounded-2xl border p-5">
+        <p class="text-gray-500 mb-1">Before</p>
+        <p class="font-medium">“Who’s doing what?”</p>
+        <p class="text-gray-500 mt-3">After</p>
+        <p>Tasks with owners, due dates, and gentle reminders</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section id="who" class="bg-gray-50">
+    <div class="mx-auto max-w-6xl px-6 py-16">
+      <h2 class="text-2xl md:text-3xl font-semibold">Who it’s for</h2>
+      <p class="mt-4 text-gray-700">
+        Adult children (35–60) coordinating a parent’s life at home. Cohava is <span class="font-medium">not</span> a support coordination or caregiving app; it’s a household operating system for tasks • costs • benefits • family.
+      </p>
+      <!-- Testimonial -->
+      <blockquote class="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <p class="text-lg">“Activated mom’s grocery benefit and stopped the sibling Venmo chaos—saving about $240/month.”</p>
+        <footer class="mt-3 text-sm text-gray-600">— <strong>J.M.</strong>, Atlanta, GA</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <div class="rounded-3xl bg-gray-900 text-white p-8 md:p-12 grid md:grid-cols-[1.2fr_1fr] gap-6 items-center">
+      <div>
+        <h3 class="text-2xl md:text-3xl font-semibold">Founding Families</h3>
+        <ul class="mt-4 space-y-2 text-gray-100">
+          <li>• First month free at launch</li>
+          <li>• White-glove setup call</li>
+          <li>• Lifetime badge</li>
+        </ul>
+      </div>
+      <a href="#waitlist" class="justify-self-start md:justify-self-end rounded-xl bg-white text-gray-900 px-6 py-3 font-medium hover:bg-gray-100">Join the waitlist — get the Starter Kit</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-100">
+    <div class="mx-auto max-w-6xl px-6 py-8 text-sm text-gray-600 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© <span id="year"></span> Cohava. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="/privacy" class="hover:underline">Privacy</a>
+        <a href="/security" class="hover:underline">Security</a>
+        <a href="mailto:hello@cohava.io" class="hover:underline">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // UTM capture into hidden inputs
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+      keys.forEach(k => {
+        const el = document.getElementById(k);
+        if (el) el.value = params.get(k) || '';
+      });
+    })();
+
+    // Basic client-side validation & bot check (honeypot)
+    document.getElementById('waitlist-form').addEventListener('submit', function(e){
+      const hp = this.querySelector('input[name="company"]');
+      if (hp && hp.value.trim() !== '') {
+        e.preventDefault(); // bot likely
+        alert('Submission error. Please try again.');
+        return false;
+      }
+      const email = this.email.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        e.preventDefault();
+        alert('Please enter a valid email.');
+        this.email.focus();
+        return false;
+      }
+      // optionally add: gtag event for form submit (non-conversion)
+      gtag('event', 'waitlist_form_submit', { 'event_category': 'engagement' });
+    });
+  </script>
+</body>
+</html>
